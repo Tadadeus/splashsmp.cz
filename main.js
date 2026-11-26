@@ -15,8 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.setAttribute('aria-expanded', 'true');
       mobileMenu.classList.add('is-open');
       mobileMenu.setAttribute('aria-hidden', 'false');
-      document.documentElement.classList.add('no-scroll');
-      document.body.classList.add('no-scroll');
     };
 
     const closeMenu = () => {
@@ -24,8 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.setAttribute('aria-expanded', 'false');
       mobileMenu.classList.remove('is-open');
       mobileMenu.setAttribute('aria-hidden', 'true');
-      document.documentElement.classList.remove('no-scroll');
-      document.body.classList.remove('no-scroll');
     };
 
     hamburger.addEventListener('click', () => {
@@ -96,7 +92,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+  /* ────────────────────────────────────────────────────────
+     2b. FOOTER – "Úvodní stránka" na index.html → plynulý scroll nahoru
+  ──────────────────────────────────────────────────────── */
+  const onIndexPage = /(^|\/)(index\.html)?$/.test(window.location.pathname);
 
+  if (onIndexPage) {
+    document.querySelectorAll('.footer a[href="index.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
   /* ────────────────────────────────────────────────────────
      3. NAVBAR – ztmavení po odscrollování (přes rAF)
   ──────────────────────────────────────────────────────── */

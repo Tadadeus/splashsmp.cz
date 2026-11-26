@@ -188,103 +188,190 @@ ul { list-style: none; }
    MOBILNÍ MENU
    ============================================================ */
 .mobile-menu {
+  --mm-pad: clamp(16px, 5vw, 48px);   /* stejný okraj jako navbar */
+
   position: fixed;
-  inset: 0;
+  top: calc(var(--nav-h) + 8px);
+  right: var(--mm-pad);
   z-index: 800;
-  background: rgba(12, 12, 12, 0.97);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  width: min(380px, calc(100% - 2 * var(--mm-pad)));
+  max-height: calc(100vh - var(--nav-h) - 24px);
+  max-height: calc(100dvh - var(--nav-h) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+
+   
+     /* plovoucí skleněná karta – skutečné sklo: slabý blur, šedý nádech, lesk na hranách */
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0) 38%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(13, 13, 14, 0.774) 0%,
+      rgba(34, 34, 36, 0.56) 100%
+    );
+  backdrop-filter: blur(11px) saturate(150%);
+  -webkit-backdrop-filter: blur(6px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 4px 24px rgba(0, 0, 0, 0.5);
+  /* zavřený stav */
+  visibility: hidden;
   pointer-events: none;
   opacity: 0;
-  transform: translateX(100%);
-  transition: transform 0.42s cubic-bezier(0.77, 0, 0.175, 1),
-              opacity 0.42s ease;
+  transform: translateY(-10px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.28s ease,
+              transform 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0s linear 0.34s;
 }
 
 .mobile-menu.is-open {
+  visibility: visible;
   pointer-events: auto;
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0) scale(1);
+  transition: opacity 0.28s ease,
+              transform 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0s linear 0s;
 }
 
-.mobile-menu__list { text-align: center; }
+.mobile-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
 
 .mobile-menu__item {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.mobile-menu.is-open .mobile-menu__item:nth-child(1) { transition-delay: 0.08s; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(2) { transition-delay: 0.14s; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(3) { transition-delay: 0.20s; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(4) { transition-delay: 0.26s; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(5) { transition-delay: 0.32s; }
+.mobile-menu.is-open .mobile-menu__item:nth-child(1) { transition-delay: 0.06s; }
+.mobile-menu.is-open .mobile-menu__item:nth-child(2) { transition-delay: 0.10s; }
+.mobile-menu.is-open .mobile-menu__item:nth-child(3) { transition-delay: 0.14s; }
+.mobile-menu.is-open .mobile-menu__item:nth-child(4) { transition-delay: 0.18s; }
+.mobile-menu.is-open .mobile-menu__item:nth-child(5) { transition-delay: 0.22s; }
+.mobile-menu.is-open .mobile-menu__item:nth-child(6) { transition-delay: 0.26s; }
 
 .mobile-menu.is-open .mobile-menu__item {
   opacity: 1;
   transform: translateY(0);
 }
 
+/* Odkazy – písmo a ikony jako v navbaru, zarovnané doleva */
 .mobile-menu__link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 24px;
-  font-size: 1.6rem;
-  font-weight: 600;
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 1.05rem;
+  font-weight: 500;
   color: var(--c-text);
-  border-radius: var(--radius);
-  transition: color var(--tr), background var(--tr);
+  border-radius: var(--radius-sm);
+  transition: color var(--tr), background-color var(--tr);
 }
 
-.mobile-menu__link:hover {
-  color: var(--c-accent);
-  background: rgba(0, 94, 255, 0.06);
+.mobile-menu__link i {
+  width: 1.2em;
+  text-align: center;
+  font-size: 0.9em;
+  opacity: 0.85;
 }
 
-.mobile-menu__link i { font-size: 0.8em; color: var(--c-accent); }
+.mobile-menu__link:hover,
+.mobile-menu__link:active {
+  color: var(--c-nav-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
 
-/* Hamburger button */
+/* Poslední odkaz (Formulář) jako tlačítko – inspirace darkup CTA */
+.mobile-menu__item:last-child { margin-top: 8px; }
+
+.mobile-menu__item:last-child .mobile-menu__link {
+  justify-content: center;
+  font-weight: 600;
+  color: #fff;
+  background: var(--c-accent);
+  box-shadow: 0 0 20px rgba(0, 94, 255, 0.3);
+}
+
+.mobile-menu__item:last-child .mobile-menu__link:hover,
+.mobile-menu__item:last-child .mobile-menu__link:active {
+  color: #fff;
+  background: var(--c-accent-h);
+}
+
+.mobile-menu__item:last-child .mobile-menu__link i { color: #fff; opacity: 1; }
+
+/* Na desktopu se mobilní menu nikdy nezobrazí */
+@media (min-width: 861px) {
+  .mobile-menu { display: none; }
+}
+
+/* Hamburger button – obrysové tlačítko ve stylu skla */
 .hamburger {
   display: none;              /* skryt na desktopu */
   cursor: pointer;
-  background: none;
-  border: none;
+     background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
   z-index: 901;
-  /* Dostatečný touch target; bary jsou polohované absolutně uvnitř. */
   position: relative;
   width: 44px;
   height: 44px;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--tr), border-color var(--tr);
 }
 
-/* Bary jsou absolutně vycentrované → křížek je dokonale symetrický. */
+.hamburger:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hamburger.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
 .hamburger__bar {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 26px;
-  height: 2.5px;
-  margin-left: -13px;         /* polovina šířky → přesný střed */
+  width: 22px;
+  height: 2px;
+  margin-left: -11px;
   background: var(--c-text);
   border-radius: 2px;
   transform-origin: center;
   transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1),
               opacity 0.2s ease;
 }
-.hamburger__bar:nth-child(1) { transform: translateY(-8px); }
+.hamburger__bar:nth-child(1) { transform: translateY(-7px); }
 .hamburger__bar:nth-child(2) { transform: translateY(0); }
-.hamburger__bar:nth-child(3) { transform: translateY(8px); }
+.hamburger__bar:nth-child(3) { transform: translateY(7px); }
 
-/* Animace → křížek (oba diagonály se protnou přesně ve středu) */
+/* Animace → křížek */
 .hamburger.is-active .hamburger__bar:nth-child(1) { transform: translateY(0) rotate(45deg); }
 .hamburger.is-active .hamburger__bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .hamburger.is-active .hamburger__bar:nth-child(3) { transform: translateY(0) rotate(-45deg); }
-
 /* ============================================================
    HERO
    ============================================================ */
