@@ -935,7 +935,11 @@ ul { list-style: none; }
   }
 
   .hero__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
-  .hero__scroll { bottom: 40px; }
+  .hero__scroll {
+  position: static;
+  translate: none;
+  margin: 0 auto;
+}
 
   /* Karty – stack */
   .cards {
