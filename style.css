@@ -925,21 +925,15 @@ ul { list-style: none; }
 /* Mobil */
 @media (max-width: 640px) {
 
-  /* Hero */
-  .hero { min-height: 100svh; min-height: 100vh; }
-
+  
   .hero__content {
     padding-top: calc(var(--nav-h) + 16px);
-    padding-bottom: 48px;
-    gap: 24px;
+     padding-bottom: 110px;   /* bylo 48px */
+  gap: 24px;
   }
 
   .hero__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
-  .hero__scroll {
-  position: static;
-  translate: none;
-  margin: 0 auto;
-}
+  .hero__scroll { bottom: 40px; }
 
   /* Karty – stack */
   .cards {
