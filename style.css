@@ -297,7 +297,7 @@ ul { list-style: none; }
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* Poslední odkaz (Formulář) jako tlačítko – inspirace darkup CTA */
+/* Poslední odkaz (Formulář) jako tlačítko  */
 .mobile-menu__item:last-child { margin-top: 8px; }
 
 .mobile-menu__item:last-child .mobile-menu__link {
@@ -485,7 +485,35 @@ ul { list-style: none; }
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(-28px); }
 }
+/* Skákající výzva dole v hero */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  z-index: 1;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  transition: color var(--tr);
+}
 
+.hero__scroll i {
+  font-size: 1.4rem;
+  animation: scrollBounce 1.6s ease-in-out infinite;
+}
+
+.hero__scroll:hover { color: var(--c-nav-hover); }
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(9px); }
+}
 /* ============================================================
    SEKCE: PROČ SPLASHSMP
    ============================================================ */
@@ -625,12 +653,12 @@ ul { list-style: none; }
   font-size: 1.5rem;
   font-weight: 700;
   color: #fff;
-  background: var(--c-accent);
+  background: #3e4bd4;
   padding: 14px 48px;
   border-radius: var(--radius);
   box-shadow: 0 0 24px var(--c-accent-glow), 0 0 0 0 rgba(0,94,255,0);
   transition: transform var(--tr), background var(--tr), box-shadow var(--tr);
-  animation: btnPulse 2s ease-in-out infinite;
+  animation: btnPulse 3s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -639,25 +667,11 @@ ul { list-style: none; }
   50%       { box-shadow: 0 0 36px rgba(0, 94, 255, 0.70), 0 0 60px rgba(0, 94, 255, 0.18); }
 }
 
-.btn-join:hover {
-  transform: scale(1.025) translateY(-2px);
-  background: var(--c-accent-h);
-  box-shadow: 0 0 44px var(--c-accent-glow), 0 10px 28px rgba(0,0,0,0.4);
+.btn-jon:hover {
+  transform: translateY(-2px);
+  background: #4752c4;
+  box-shadow: 0 8px 28px rgba(88, 101, 242, 0.000005);
   animation: none;
-}
-
-/* ── Info box ── */
-.info-box {
-  max-width: 640px;
-  margin-inline: auto;
-  text-align: center;
-  background: var(--c-bg-info);
-  border-radius: var(--radius);
-  padding: 14px 24px;
-  font-size: 0.97rem;
-  color: var(--c-text-muted);
-  line-height: 1.8;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
 }
 
 .link--purple {
@@ -729,7 +743,20 @@ ul { list-style: none; }
   display: block;
   max-width: 100%;
 }
+/* Scroll animace: text zleva, widget zprava (zapíná JS jen na desktopu) */
+.discord-section.will-animate .discord-section__text,
+.discord-section.will-animate .discord-section__widget {
+  opacity: 0;
+  transition: opacity var(--tr-slow), transform var(--tr-slow);
+}
+.discord-section.will-animate .discord-section__text   { transform: translateX(-60px); }
+.discord-section.will-animate .discord-section__widget { transform: translateX(60px); }
 
+.discord-section.will-animate.is-visible .discord-section__text,
+.discord-section.will-animate.is-visible .discord-section__widget {
+  opacity: 1;
+  transform: translateX(0);
+}
 @media (max-width: 760px) {
   .discord-section__text { text-align: center; flex-basis: 100%; }
   .discord-section__title { text-align: center; }
@@ -908,6 +935,7 @@ ul { list-style: none; }
   }
 
   .hero__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .hero__scroll { bottom: 40px; }
 
   /* Karty – stack */
   .cards {
@@ -949,3 +977,58 @@ ul { list-style: none; }
   }
   .hero__logo-img { animation: none; }
 }
+.more-links { text-align: center; width: 100%; }
+
+.more-links__label {
+  color: var(--c-text-dim);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.more-links__buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--c-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  transition: background var(--tr), border-color var(--tr), transform var(--tr);
+  justify-content: center;
+  min-width: 190px;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 94, 255, 0.12);
+  border-color: var(--c-accent);
+  transform: translateY(-2px);
+}
+
+/* Menší mezera před patičkou */
+.features { padding-bottom: clamp(40px, 5vw, 64px); }
+.card {
+ 
+  border-color: rgba(255, 255, 255, 0.09);
+}
+.cta-wrap {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta-sub {
+  color: var(--c-text-dim);
+  font-size: 0.95rem;
+}
+
+.btn-join i { margin-right: 8px; }

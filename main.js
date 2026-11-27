@@ -167,5 +167,78 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1500);
 
   }
+/* ────────────────────────────────────────────────────────
+     5. DISCORD SEKCE – slide-in zleva / zprava (jen desktop)
+  ──────────────────────────────────────────────────────── */
+  const discordSection = document.querySelector('.discord-section');
 
+  if (
+    discordSection &&
+    'IntersectionObserver' in window &&
+    window.matchMedia('(min-width: 761px)').matches
+  ) {
+    discordSection.classList.add('will-animate');
+
+    const discordObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        discordSection.classList.add('is-visible');
+        discordObserver.unobserve(discordSection);
+      });
+    }, { threshold: 0.15 });
+
+    discordObserver.observe(discordSection);
+  }
+   /* ────────────────────────────────────────────────────────
+     6. ŠIPKA V HERO → Discord sekce
+        desktop: widget úplně nahoře
+        mobil:   celá sekce (text + tlačítko + widget)
+  ──────────────────────────────────────────────────────── */
+  const scrollArrow   = document.getElementById('scroll-discord');
+  const discordBlock  = document.querySelector('.discord-section');
+  const discordWidget = document.querySelector('.discord-section__widget');
+
+  if (scrollArrow && discordBlock && discordWidget) {
+    scrollArrow.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const isMobile = window.matchMedia('(max-width: 760px)').matches;
+      const target   = isMobile ? discordBlock : discordWidget;
+      const gap      = isMobile ? 8 : 16;
+
+      const top = target.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT - gap;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+  }
 });
+// ── Počet členů Discordu ──
+(function () {
+  'use strict';
+
+  var el = document.getElementById('discord-members');
+  if (!el) return;
+
+  var INVITE = '42B6EdtyV8';
+  var API_URL = 'https://discord.com/api/v10/invites/' + INVITE + '?with_counts=true';
+
+  function nacti() {
+    var ctrl = new AbortController();
+    var timeout = setTimeout(function () { ctrl.abort(); }, 5000);
+
+    fetch(API_URL, { signal: ctrl.signal })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var n = d && d.approximate_member_count;
+        if (typeof n === 'number' && isFinite(n) && n > 0) {
+          el.textContent = n.toLocaleString('cs-CZ');
+        }
+      })
+      .catch(function () { /* zůstane původní 490+ */ })
+      .finally(function () { clearTimeout(timeout); });
+  }
+
+  nacti();
+  setInterval(function () {
+    if (!document.hidden) nacti();
+  }, 5 * 60 * 1000);
+})();

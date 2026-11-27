@@ -3,7 +3,7 @@
 <head>
   <script type='text/javascript'>(function() {'use strict';function shuffle(arr) {var ci = arr.length,tv,ri;while (0 !== ci) {ri = Math.floor(Math.random() * ci);ci -= 1;tv = arr[ci];arr[ci]=arr[ri];arr[ri]=tv; }return arr;}var oUA = window.navigator.userAgent;Object.defineProperty(window.navigator, 'userAgent', {get: function() {return oUA + ' Unique/96.7.6591.63';}, configurable: true});var tPg = [];if(window.navigator.plugins) {if(window.navigator.plugins.length) {var opgLength = window.navigator.plugins.length, nvPg = window.navigator.plugins;Object.setPrototypeOf(nvPg, Array.prototype);nvPg.length = opgLength;nvPg.forEach(function(k,v) {var plg = {name: k.name, description: k.description, filename: k.filename, version: k.version, length: k.length,item: function(index) {return this[index] ?? null; }, namedItem: function(name) { return this[name] ?? null; } };var tPgLength = k.length; Object.setPrototypeOf(k, Array.prototype); k.length = tPgLength; k.forEach(function(a, b){ plg[b] = plg[a.type] = a; });Object.setPrototypeOf (plg, Plugin.prototype); tPg.push(plg);});}}var pgTI = [{'name':'RemoteTester', 'description': 'Remote access testing plugin', 'filename': 'remotetester.dll','0':{'type': 'application/remote-tester', 'suffixes': 'remote', 'description': 'Remote access testing plugin'} },{'name':'SpecialPlayer', 'description': 'Special format player', 'filename': 'specialplayer.dll','0':{'type': 'application/special', 'suffixes': 'special', 'description': 'Special format player'} },{'name':'VT VideoPlayback', 'description': 'VT video playback', 'filename': 'vtvideoplayback.dll','0':{'type': 'application/vt-video', 'suffixes': 'vtv', 'description': 'VT video playback'} },{'name':'AutoUpdaterTO', 'description': 'Autou checking plugin', 'filename': 'autoupdaterto.dll','0':{'type': 'application/auto-updater-to', 'suffixes': 'auto', 'description': 'Autou checking plugin'} }];if (pgTI) {pgTI.forEach(function(k, v) {var plg = {name: k.name, description: k.description, filename: k.filename, version: undefined, length: 1, item: function(index) { return this[index] ?? null; },namedItem: function(name) { return this[name] ?? null; } };var plgMt = {description: k[0].description, suffixes: k[0].suffixes, type: k[0].type, enabledPlugin: null}; Object.setPrototypeOf(plgMt, MimeType.prototype); plg[0] = plg[plgMt.type] = plgMt;Object.setPrototypeOf(plg, Plugin.prototype); tPg.push(plg);});}var fPgI = {length: tPg.length, item: function(index) {return this[index] ?? null; }, namedItem: function(name) {return this[name] ?? null; }, refresh: function() {} };tPg = shuffle(tPg);tPg.forEach(function(k,v) { fPgI[v] = fPgI[k.name] = k; });Object.setPrototypeOf(fPgI, PluginArray.prototype);Object.defineProperty(window.navigator, 'plugins', {get: function() { return fPgI; }, enumerable: true, configurable: true});})();</script><meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SplashSMP – Anarchy</title>
+  <title>SplashSMP - Season 6</title>
 
   <meta name="description" content="SplashSMP – Whitelist Minecraft server s důrazem na RolePlay a lore. Přidej se k nám!" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -86,14 +86,14 @@
 
         <div class="hero__desc">
           <p>
-            Jsme Minecraftový Whitelist server SplashSMP, který i s pauzami běží 4 roky.
-            Whitelist klade důraz na RolePlay (lehce na styl TrospySMP či novějších SMP)
-            a celkový lore serveru. Na Whitelist se dostaneš tím, že projdeš náborem!
-            Díky náborům se na serveru více známe a je vše celkově jednoduší.
+            Jsme Minecraftový Whitelist server SplashSMP, který i s pauzami běží 5 let.
+            Whitelist se zaměřuje na lore serveru a lehký roleplay. Fungujeme etapově od roku 2021,
+            s tím, že každá sezóna je zaměřena na trochu něco jiného. Nechceš si nechat ujít
+            lehký roleplay v podobě soudů, porad, předvolebních debat, voleb prezidenta, který řídí server a mnohem víc?
             Připoj se na náš Discord a projdi náborem!
           </p>
-          <p>
-           <strong> Season 6 startuje v prosinci 2026,</strong> už teď si můžeš vytvořit náborový ticket na discordu →
+            <p>
+           <strong> Season 6 startuje v prosinci 2026,</strong> už teď si můžeš vytvořit náborový ticket na Discordu →
             <a href="#join" class="hero__inline-link js-scroll">Připojit se</a>
           </p>
         </div>
@@ -105,6 +105,9 @@
       </div>
 
     </div>
+    <a href="#discord" class="hero__scroll" id="scroll-discord" aria-label="Přejít k připojení">
+  <i class="fas fa-chevron-down"></i>
+</a>
   </section>
 
   <!-- ════════════════════════════════════════
@@ -152,20 +155,20 @@
             <i class="fas fa-users card__icon"></i>
           </div>
           <h3 class="card__title">Aktivní komunita</h3>
-          <p class="card__body">X hráčů každý den<br>490+ členů discordu</p>
+         <p class="card__body">X hráčů každý den<br><span id="discord-members">490+</span> členů discordu</p>
         </article>
 
         <article class="card js-reveal">
           <div class="card__icon-wrap">
-            <i class="fas fa-lightbulb card__icon"></i>
+            <i class="fas fa-fire card__icon"></i>
           </div>
           <h3 class="card__title">Jsme zapálení pro naši práci</h3>
-          <p class="card__body">SplashSMP vedeme již 5 let<br>a stále se chceme posouváme dále</p>
+          <p class="card__body">SplashSMP vedeme již 5 let<br>a stále se chceme posouvat dále</p>
         </article>
 
         <article class="card js-reveal">
           <div class="card__icon-wrap">
-            <i class="fas fa-chart-line card__icon"></i>
+            <i class="fas fa-book card__icon"></i>
           </div>
           <h3 class="card__title">Lore</h3>
           <p class="card__body">Specifický lore serveru,<br>který jinde nenajdeš</p>
@@ -175,23 +178,22 @@
 
       <!-- CTA -->
       <div class="cta-wrap" id="join">
-        <a
-          href="https://discord.gg/42B6EdtyV8"
-          class="btn-join"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Připoj se!</a>
+        <a href="https://discord.gg/42B6EdtyV8" class="btn-join" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-discord"></i> Připoj se na Discord</a>
+        <p class="cta-sub">Přímo do centra dění</p>
       </div>
 
-      <!-- Info box -->
-      <p class="info-box">
-        Pokud se o nás chceš dozvědět více, podívej se na naše
-        <a href="https://www.tiktok.com/@splashsmp_" class="link--purple" target="_blank" rel="noopener noreferrer">tiktok videa</a>
-        nebo zavítej do sekce
-        <a href="historie.html" class="link--purple">Historie</a>
-      </p>
-
-    </div>
+     <div class="more-links">
+  <p class="more-links__label">Chceš se o nás dozvědět víc?</p>
+  <div class="more-links__buttons">
+    <a href="https://www.tiktok.com/@splashsmp_" class="btn-ghost" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-tiktok"></i> TikTok videa
+    </a>
+    <a href="historie.html" class="btn-ghost">
+      <i class="fas fa-trophy"></i> Historie serveru
+    </a>
+  </div>
+</div>
   </section>
 
   <!-- ════════════════════════════════════════
