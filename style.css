@@ -298,7 +298,7 @@ ul { list-style: none; }
 }
 
 /* Poslední odkaz (Formulář) jako tlačítko  */
-.mobile-menu__item:last-child { margin-top: 8px; }
+.mobile-menu__item:has(a[href="formular.html"])
 
 .mobile-menu__item:last-child .mobile-menu__link {
   justify-content: center;
