@@ -87,7 +87,7 @@ if (root) {
 }
 
 /* ════════════════════════════════════════════════
-   ČASOMÍRA SEASON 6 – počítá od 16.4.2026 19:00
+   ČASOMÍRA SEASON 7 – počítá od --
 ════════════════════════════════════════════════ */
 (function () {
   const el = document.getElementById("seasonTimer");
@@ -96,13 +96,13 @@ if (root) {
 
   function tick() {
     const diff = Date.now() - start.getTime();
-    if (diff < 0) { el.textContent = "Season 6 ještě nezačala"; return; }
+    if (diff < 0) { el.textContent = "Season 7 ještě nezačala"; return; }
     const totalSec = Math.floor(diff / 1000);
     const days  = Math.floor(totalSec / 86400);
     const hours = Math.floor((totalSec % 86400) / 3600);
     const mins  = Math.floor((totalSec % 3600) / 60);
     const secs  = totalSec % 60;
-    el.textContent = `Season 6 běží: ${days} dní ${hours} hodin ${mins} minut ${secs} sekund`;
+    el.textContent = `Season 7 běží: ${days} dní ${hours} hodin ${mins} minut ${secs} sekund`;
   }
   tick();
   setInterval(tick, 1000);
