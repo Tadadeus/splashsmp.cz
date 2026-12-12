@@ -136,7 +136,7 @@ ul { list-style: none; }
 
 .navbar__brand { display: flex; align-items: center; flex-shrink: 0; }
 
-.navbar__logo  { height: 46px; width: auto; }
+.navbar__logo  { height: 50px; width: 55px; }
 
 /* Desktop nav – bez margin-left: auto, nav je teď hned vedle loga */
 
@@ -479,6 +479,9 @@ ul { list-style: none; }
   animation: floatLogo 6s ease-in-out infinite;
   filter: drop-shadow(0 12px 32px rgba(0, 94, 255, 0.28));
   will-change: transform;
+
+     padding-top: 32px; 
+    
 }
 
 @keyframes floatLogo {
@@ -742,6 +745,7 @@ ul { list-style: none; }
 .discord-section__widget iframe {
   display: block;
   max-width: 100%;
+
 }
 /* Scroll animace: text zleva, widget zprava (zapíná JS jen na desktopu) */
 .discord-section.will-animate .discord-section__text,
@@ -760,6 +764,7 @@ ul { list-style: none; }
 @media (max-width: 760px) {
   .discord-section__text { text-align: center; flex-basis: 100%; }
   .discord-section__title { text-align: center; }
+  .discord-section__widget iframe { height: 360px; }
 }
 
 /* ============================================================
@@ -847,7 +852,7 @@ ul { list-style: none; }
 /* Spodní část */
 .footer__bottom {
   border-top: 1px solid rgba(255,255,255,0.06);
-  padding-top: 28px;
+  padding-top: 5px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -890,6 +895,16 @@ ul { list-style: none; }
 }
 .footer__bottom a:hover { color: var(--c-text-muted); }
 
+.footer__brand {
+  display: inline-block;
+  margin-bottom: 0px;
+}
+
+.footer__logo {
+  height: 110px;
+  width: 112px;
+}
+
 /* ============================================================
    RESPONZIVITA
    ============================================================ */
@@ -910,7 +925,6 @@ ul { list-style: none; }
   .footer__grid { justify-content: center; text-align: center; }
   .footer__line { margin-inline: auto; }
 }
-
 /* Nav – přepnutí na hamburger dřív, aby se 5 odkazů nemačkalo */
 @media (max-width: 860px) {
   .navbar__nav  { display: none; }
@@ -1030,3 +1044,4 @@ ul { list-style: none; }
 }
 
 .btn-join i { margin-right: 8px; }
+

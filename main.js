@@ -93,18 +93,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   /* ────────────────────────────────────────────────────────
-     2b. FOOTER – "Úvodní stránka" na index.html → plynulý scroll nahoru
+     2b. Odkaz na AKTUÁLNÍ stránku → plynulý scroll nahoru
+         (navbar, hamburger menu, patička, loga – všechny stránky)
   ──────────────────────────────────────────────────────── */
-  const onIndexPage = /(^|\/)(index\.html)?$/.test(window.location.pathname);
+  const normalizePath = (path) =>
+    path
+      .replace(/index\.html$/, '')   // /index.html → /
+      .replace(/\.html$/, '')        // /historie.html → /historie
+      .replace(/\/+$/, '') || '/';   // bez koncového lomítka
 
-  if (onIndexPage) {
-    document.querySelectorAll('.footer a[href="index.html"]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+  const currentPath = normalizePath(window.location.pathname);
+
+  document.querySelectorAll('a[href]').forEach(link => {
+    // Přeskoč kotvy, nové záložky a externí odkazy
+    if (link.target === '_blank') return;
+    if (link.hash) return;
+    if (link.origin !== window.location.origin) return;
+
+    if (normalizePath(link.pathname) !== currentPath) return;
+
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // Ctrl+klik = nová záložka
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }
+  });
   /* ────────────────────────────────────────────────────────
      3. NAVBAR – ztmavení po odscrollování (přes rAF)
   ──────────────────────────────────────────────────────── */
