@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ochrana osobních údajů – SplashSMP</title>
+  <meta name="description" content="Informace o zpracování osobních údajů na webu a v komunitě SplashSMP." />
+  <link rel="icon" href="S7_logo_profil.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stejný hlavní styl jako zbytek webu + doplněk jen pro tuto stránku -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gdpr.css" />
+</head>
+<body class="gdpr-page">
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand"><img src="S7_logo_profil.png" alt="SplashSMP" class="navbar__logo" /></a>
+      <nav class="navbar__nav" aria-label="Hlavní navigace">
+        <ul class="navbar__list">
+          <li><a href="index.html#join" class="navbar__link"><i class="fas fa-sign-in-alt"></i> Připojit se</a></li>
+          <li><a href="historie.html" class="navbar__link"><i class="fas fa-trophy"></i> Historie</a></li>
+          <li><a href="cleni.html" class="navbar__link"><i class="fas fa-scroll"></i> Členi</a></li>
+          <li><a href="faq.html" class="navbar__link"><i class="fas fa-question"></i> FAQ &amp; Kontakt</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger__bar"></span><span class="hamburger__bar"></span><span class="hamburger__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobilní navigace">
+      <ul class="mobile-menu__list">
+        <li class="mobile-menu__item"><a href="index.html" class="mobile-menu__link"><i class="fas fa-home"></i> Domů</a></li>
+        <li class="mobile-menu__item"><a href="index.html#join" class="mobile-menu__link"><i class="fas fa-sign-in-alt"></i> Připojit se</a></li>
+        <li class="mobile-menu__item"><a href="historie.html" class="mobile-menu__link"><i class="fas fa-trophy"></i> Historie</a></li>
+        <li class="mobile-menu__item"><a href="cleni.html" class="mobile-menu__link"><i class="fas fa-scroll"></i> Členi</a></li>
+        <li class="mobile-menu__item"><a href="faq.html" class="mobile-menu__link"><i class="fas fa-question"></i> FAQ &amp; Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+
+   <main class="gdpr container">
+    <h1 class="section-title">Ochrana osobních údajů</h1>
+    <p class="lead">Informace o zpracování osobních údajů při používání webu a služeb SplashSMP.</p>
+
+    <section id="spravce">
+      <h2>Správce osobních údajů</h2>
+      <p class="box">
+        <strong>Tadeáš Motl</strong>, provozovatel projektu SplashSMP<br>
+        E-mail: <a href="mailto:splashsmpcontact@gmail.com">splashsmpcontact@gmail.com</a>
+      </p>
+    </section>
+
+    <section id="udaje">
+      <h2>Jaké údaje zpracováváme</h2>
+      <p>Údaje, které zpracováváme jako správce, používáme na základě oprávněného zájmu podle čl. 6 odst. 1 písm. f) GDPR. Naším oprávněným zájmem je provoz a zabezpečení webu a herního serveru, posuzování žádostí o whitelist, správa komunity, prevence podvodů a obcházení banů a vyřizování dotazů.</p>
+      <ul>
+        <li><strong>Návštěva webu:</strong> IP adresa, čas požadavku, navštívená stránka a technické údaje o prohlížeči. Účel: provoz a zabezpečení webu. Technické logy zpracovává hosting Vercel; samostatnou kopii těchto logů nevedeme. Doba uchování se řídí pravidly poskytovatele.</li>
+        <li><strong>Externí obsah webu:</strong> při načtení Discord widgetu, Google Fonts a ikon z cdnjs/Cloudflare mohou tyto služby obdržet IP adresu a technické údaje o prohlížeči. Účel: zobrazení vloženého obsahu. Údaje zpracovávají příslušní poskytovatelé podle vlastních zásad.</li>
+        <li><strong>E-mailová komunikace:</strong> e-mailová adresa, obsah zprávy a případné přílohy. Účel: vyřízení dotazu. Údaje uchováváme po dobu vyřizování a nejdéle 12 měsíců poté.</li>
+        <li><strong>Nábor a správa komunity:</strong> Discord jméno a ID, Minecraft přezdívka a UUID, věk, odpovědi, související náborová komunikace, interní poznámky a výsledek náboru. Účel: posouzení žádosti, správa komunity a posouzení případné opakované žádosti. Nevyřízené žádosti uchováváme nejdéle 12 měsíců od obdržení, zamítnuté žádosti nejdéle 12 měsíců od rozhodnutí. Údaje přijatých hráčů uchováváme po dobu jejich členství na Discord serveru SplashSMP - WL a 12 měsíců po jeho ukončení.</li>
+        <li><strong>Herní server:</strong> IP adresa, časy připojení a odpojení a herní logy. Účel: zabezpečení serveru, řešení porušení pravidel a prevence obcházení banů. Historické záznamy o připojení uchováváme 30 dní. Poslední známou IP adresu přiřazenou k hráčskému účtu uchováváme po dobu členství hráče na Discord serveru SplashSMP - WL a 3 měsíce po jeho ukončení. IP adresu a související záznamy potřebné k řešení aktivního banu uchováváme po dobu jeho platnosti, nejdéle 12 měsíců.</li>
+        <li><strong>Údaje z Minecraft instance:</strong> HWID (identifikátor zařízení) a technické údaje o nainstalovaných modech. Dále komponenty PC a operační systém, název routeru, ISP (Poskytovatel internetu). Účel: ochrana před cheaty, multiaccountingem a obcházením banů. Údaje uchováváme po dobu členství hráče na Discord serveru SplashSMP - WL a 3 měsíce po jeho ukončení. Údaje potřebné k řešení aktivního banu uchováváme po dobu jeho platnosti, nejdéle 12 měsíců.</li>
+        <li><strong>Sdílené obrázky a zvuky (herní mod):</strong> obsah zadaný hráči přes odkazy (URL) se automaticky zobrazuje či přehrává ostatním hráčům. Pokud klient stahuje soubor přímo z cizího webu, může tento web obdržet IP adresu a technické údaje požadavku hráče; v tomto případě nejde o přenos řízený námi.</li>
+      </ul>
+      <p>Poskytnutí údajů není obecnou zákonnou povinností, některé údaje jsou však nezbytné pro vyřízení náboru, připojení k serveru a jeho zabezpečení. Bez technického zpracování IP adresy se nelze připojit k hernímu serveru. Žádosti o výmaz posuzujeme individuálně podle GDPR. Pokud kvůli výmazu nezbytných údajů nebude možné zajistit bezpečný provoz serveru, nemusíme být schopni zachovat přístup hráče. Samotná žádost o výmaz automaticky nevede k odebrání whitelistu.</p>
+    </section>
+
+    <section id="prijemci">
+      <h2>Komu mohou být údaje zpřístupněny</h2>
+      <p>Interní údaje vidí jen provozovatel a pověření členové vedení a moderátorského týmu SplashSMP v nutném rozsahu.</p>
+      <p>Využíváme tyto služby (každá vidí jen data pro svůj účel): <strong>Vercel</strong> (web - jen technické údaje návštěvy, ne herní data), <strong>ColdHost</strong> (herní server a data na něm uložená), <strong>Discord</strong> (komunita, nábory a widget), <strong>Ticket Tool</strong> (tickety), <strong>Google</strong> (Gmail a Google Fonts), <strong>Cloudflare/cdnjs</strong> (ikony na webu) a <strong>TikTok, YouTube a Instagram</strong> (zveřejněná videa, přístupná i veřejnosti; řídí se vlastními zásadami).</p>
+      <p>Některá videa obsahující Minecraft přezdívky a herní záznamy zveřejňujeme na sociálních sítích. Zveřejněný obsah je přístupný také uživatelům těchto platforem a veřejnosti. Provozovatelé těchto platforem zpracovávají zveřejněný obsah podle vlastních zásad ochrany osobních údajů.</p>
+      <p>Uvedené zahraniční služby mohou údaje zpracovávat mimo EHP na základě standardních smluvních doložek, EU-US Data Privacy Frameworku nebo jiných zákonných záruk popsaných v jejich zásadách: <a href="https://ticket-tool.app/dpa" target="_blank" rel="noopener noreferrer">Ticket Tool</a>, <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a>, <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel</a>, <a href="https://policies.google.com/privacy?hl=cs" target="_blank" rel="noopener noreferrer">Google</a>, <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> a <a href="https://www.dataprivacyframework.gov/list" target="_blank" rel="noopener noreferrer">seznam EU-US DPF</a>.</p>
+    </section>
+
+    <section id="prava">
+      <h2>Tvá práva</h2>
+      <p>Máš právo požadovat přístup ke svým osobním údajům a jejich kopii, opravu, výmaz nebo omezení zpracování, vznést námitku proti zpracování založenému na oprávněném.</p>
+      <p>Svá práva můžeš uplatnit na <a href="mailto:splashsmpcontact@gmail.com">splashsmpcontact@gmail.com</a>. Stížnost můžeš podat u <a href="https://uoou.gov.cz" target="_blank" rel="noopener noreferrer">Úřadu pro ochranu osobních údajů</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer__grid">
+
+        <div class="footer__col">
+          <h4 class="footer__heading">O Nás</h4>
+          <div class="footer__line"></div>
+          <a href="index.html" class="footer__link">Úvodní stránka</a>
+          <a href="historie.html" class="footer__link">Historie Serveru</a>
+          <a href="https://youtube.com/playlist?list=PLbUgm4QGBjESfvUfwDMUrxPXlDMyYdcKN&si=P23cYNvzVZNso_Kw" target="_blank" class="footer__link"> Naše další projekty</a>
+        </div>
+
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Chcete Pomoct?</h4>
+          <div class="footer__line"></div>
+          <a href="faq.html" class="footer__link">FAQ &amp; Kontakt</a>
+          <a href="gdpr.html" class="footer__link">Ochrana osobních údajů (GDPR)</a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__heading">Naše Průměrné Dosahy</h4>
+          <div class="footer__line"></div>
+
+          <div class="footer__stat">
+            <a href="https://www.youtube.com/channel/UCRUsTxSaPIwcip0wd_2V5Wg"
+               target="_blank" rel="noopener noreferrer"
+               class="footer__social-icon" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <span>↗ 1 502 views</span>
+          </div>
+
+          <div class="footer__stat">
+            <a href="https://www.instagram.com/splash.smp/"
+               target="_blank" rel="noopener noreferrer"
+               class="footer__social-icon" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <span>↗ 320 views</span>
+          </div>
+
+          <div class="footer__stat">
+            <a href="https://www.tiktok.com/@splashsmp_/"
+               target="_blank" rel="noopener noreferrer"
+               class="footer__social-icon" aria-label="TikTok">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <span>↗ 5 323 views</span>
+          </div>
+        </div>
+
+      </div><!-- /.footer__grid -->
+
+      <div class="footer__bottom">
+           <a href="index.html" class="footer__brand" aria-label="SplashSMP Season 7: Revolution logo">
+      <img src="S7_logo_profil.png" alt="SplashSMP" class="footer__logo" />
+    </a>
+        <a href="https://www.youtube.com/@AdasArdaros/" target="_blank" rel="noopener noreferrer" class="footer__creator">
+          Web vytvořil: Adas
+        </a>
+        <p>© SplashSMP 2026</p>
+        <p>Kontakt: <a href="mailto:splashsmpcontact@gmail.com" class="footer__link">splashsmpcontact@gmail.com</a></p>
+        <p>SplashSMP je komunitní projekt. Nejedná se o oficiální produkt Minecraftu ani Microsoftu. <br>
+          Nejsme schváleni ani spojeni se společnostmi Mojang Studios nebo Microsoft</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
