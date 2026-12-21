@@ -224,6 +224,74 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+  /* ────────────────────────────────────────────────────────
+     7. TRAILER – vlastní tlačítko přehrát
+  ──────────────────────────────────────────────────────── */
+  /* ────────────────────────────────────────────────────────
+  7. TRAILER – přednačtení při scrollu + vlastní play
+  ──────────────────────────────────────────────────────── */
+  const trailer = document.getElementById('trailer');
+
+  if (trailer) {
+    const video    = trailer.querySelector('video');
+    const playBtn  = trailer.querySelector('.trailer__play');
+    const playIcon = playBtn.querySelector('i');
+    let srcLoaded  = false;
+
+    const ensureSrc = () => {
+      if (srcLoaded) return;
+      srcLoaded = true;
+      video.src = video.dataset.src;
+    };
+
+    const showPoster = () => {
+      trailer.classList.remove('is-playing', 'is-loading');
+      playIcon.className = 'fas fa-play';
+      playBtn.disabled = false;
+      video.controls = false;
+      video.pause();
+      if (video.readyState > 0) video.currentTime = 0;
+    };
+
+    // Přednačte video 600 px předtím, než k němu uživatel doscrolluje
+    if ('IntersectionObserver' in window) {
+      const trailerObserver = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        ensureSrc();
+        trailerObserver.disconnect();
+      }, { rootMargin: '600px 0px' });
+
+      trailerObserver.observe(trailer);
+    } else {
+      window.addEventListener('load', ensureSrc, { once: true });
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (playBtn.disabled) return;
+      ensureSrc();
+
+      playBtn.disabled = true;
+      if (video.readyState < 3) {
+        trailer.classList.add('is-loading');
+        playIcon.className = 'fas fa-spinner fa-spin';
+      }
+
+      video.play().catch(showPoster);
+    });
+
+    // Tlačítko a náhled zmizí až ve chvíli, kdy reálně běží obraz
+    video.addEventListener('playing', () => {
+      trailer.classList.remove('is-loading');
+      trailer.classList.add('is-playing');
+      playIcon.className = 'fas fa-play';
+      playBtn.disabled = false;
+      video.controls = true;
+    });
+
+    video.addEventListener('ended', showPoster);
+    video.addEventListener('error', showPoster);
+  }
 // ── Počet členů Discordu ──
 (function () {
   'use strict';
