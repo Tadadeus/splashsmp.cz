@@ -225,73 +225,198 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-  /* ────────────────────────────────────────────────────────
-     7. TRAILER – vlastní tlačítko přehrát
-  ──────────────────────────────────────────────────────── */
-  /* ────────────────────────────────────────────────────────
-  7. TRAILER – přednačtení při scrollu + vlastní play
-  ──────────────────────────────────────────────────────── */
-  const trailer = document.getElementById('trailer');
+ /* ── 7. TRAILER ── */
+const trailer = document.getElementById('trailer');
 
-  if (trailer) {
-    const video    = trailer.querySelector('video');
-    const playBtn  = trailer.querySelector('.trailer__play');
-    const playIcon = playBtn.querySelector('i');
-    let srcLoaded  = false;
+if (trailer) {
+  const slot       = trailer.closest('.trailer__slot');
+  const backdrop   = document.querySelector('.trailer__backdrop');
+  const video      = trailer.querySelector('video');
+  const playBtn    = trailer.querySelector('.trailer__play');
+  const playIcon   = playBtn.querySelector('i');
+  const toggleBtn  = trailer.querySelector('[data-action="toggle"]');
+  const toggleIcon = toggleBtn.querySelector('i');
+  const muteBtn    = trailer.querySelector('[data-action="mute"]');
+  const muteIcon   = muteBtn.querySelector('i');
+  const vol = trailer.querySelector('.trailer__vol-range');
+  let lastVol = 1;
+  const zoomBtn    = trailer.querySelector('[data-action="zoom"]');
+  const zoomIcon   = zoomBtn.querySelector('i');
+  const seek       = trailer.querySelector('.trailer__seek');
 
-    const ensureSrc = () => {
-      if (srcLoaded) return;
-      srcLoaded = true;
-      video.src = video.dataset.src;
-    };
+  let cleanupTimer = 0;
+  let lastW = innerWidth;
+  let lastH = innerHeight;
 
-    const showPoster = () => {
-      trailer.classList.remove('is-playing', 'is-loading');
-      playIcon.className = 'fas fa-play';
-      playBtn.disabled = false;
-      video.controls = false;
-      video.pause();
-      if (video.readyState > 0) video.currentTime = 0;
-    };
+  const isMobile = () =>
+    matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)').matches;
 
-    // Přednačte video 600 px předtím, než k němu uživatel doscrolluje
-    if ('IntersectionObserver' in window) {
-      const trailerObserver = new IntersectionObserver((entries) => {
-        if (!entries[0].isIntersecting) return;
-        ensureSrc();
-        trailerObserver.disconnect();
-      }, { rootMargin: '600px 0px' });
+  const zoom = (open) => {
+    if (open && isMobile()) return;
+    if (open === trailer.classList.contains('is-expanded')) return;
 
-      trailerObserver.observe(trailer);
-    } else {
-      window.addEventListener('load', ensureSrc, { once: true });
-    }
+    clearTimeout(cleanupTimer);
+    backdrop.classList.toggle('is-open', open);
+    const slotRect = slot.getBoundingClientRect();
 
-    playBtn.addEventListener('click', () => {
-      if (playBtn.disabled) return;
-      ensureSrc();
-
-      playBtn.disabled = true;
-      if (video.readyState < 3) {
-        trailer.classList.add('is-loading');
-        playIcon.className = 'fas fa-spinner fa-spin';
+    if (open) {
+      if (trailer.style.position !== 'fixed') {
+        trailer.style.transition = 'none';
+        trailer.style.position = 'fixed';
+        trailer.style.zIndex = '1000';
+        trailer.style.top = `${slotRect.top}px`;
+        trailer.style.left = `${slotRect.left}px`;
+        trailer.style.width = `${slotRect.width}px`;
+        trailer.style.height = `${slotRect.height}px`;
+        void trailer.offsetWidth;
+        trailer.style.transition = '';
       }
 
-      video.play().catch(showPoster);
-    });
+      document.documentElement.classList.add('no-scroll');
+      const vw = document.documentElement.clientWidth;
+      const vh = innerHeight;
+      const pad = 24;
+      const ratio = slotRect.width / slotRect.height;
+      const h = Math.min(vh - pad * 2, (vw - pad * 2) / ratio);
+      const w = h * ratio;
 
-    // Tlačítko a náhled zmizí až ve chvíli, kdy reálně běží obraz
-    video.addEventListener('playing', () => {
-      trailer.classList.remove('is-loading');
-      trailer.classList.add('is-playing');
-      playIcon.className = 'fas fa-play';
-      playBtn.disabled = false;
-      video.controls = true;
-    });
+      trailer.classList.add('is-expanded');
+      trailer.style.top = `${(vh - h) / 2}px`;
+      trailer.style.left = `${(vw - w) / 2}px`;
+      trailer.style.width = `${w}px`;
+      trailer.style.height = `${h}px`;
+    } else {
+      trailer.classList.remove('is-expanded');
+      if (trailer.style.position === 'fixed') {
+        trailer.style.top = `${slotRect.top}px`;
+        trailer.style.left = `${slotRect.left}px`;
+        trailer.style.width = `${slotRect.width}px`;
+        trailer.style.height = `${slotRect.height}px`;
+        cleanupTimer = setTimeout(() => {
+          trailer.removeAttribute('style');
+          document.documentElement.classList.remove('no-scroll');
+        }, 450);
+      } else {
+        document.documentElement.classList.remove('no-scroll');
+      }
+    }
 
-    video.addEventListener('ended', showPoster);
-    video.addEventListener('error', showPoster);
+    zoomIcon.className = open ? 'fas fa-compress' : 'fas fa-expand';
+    zoomBtn.setAttribute('aria-label', open ? 'Zmenšit video' : 'Zvětšit video');
+  };
+
+  const ensureSrc = () => {
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+  };
+
+  const showPoster = () => {
+    zoom(false);
+    trailer.classList.remove('is-playing', 'is-loading', 'is-paused');
+    playIcon.className = 'fas fa-play';
+    playBtn.disabled = false;
+    seek.value = 0;
+    video.pause();
+    if (video.readyState > 0) video.currentTime = 0;
+  };
+
+  const togglePlay = () => {
+    if (!trailer.classList.contains('is-playing')) return;
+    if (video.paused) video.play().catch(showPoster);
+    else video.pause();
+  };
+
+  const obs = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    ensureSrc();
+    obs.disconnect();
+  }, { rootMargin: '600px 0px' });
+  obs.observe(trailer);
+
+  playBtn.addEventListener('click', () => {
+    ensureSrc();
+    playBtn.disabled = true;
+    if (video.readyState < 3) {
+      trailer.classList.add('is-loading');
+      playIcon.className = 'fas fa-spinner fa-spin';
+    }
+    video.play().catch(showPoster);
+  });
+
+  video.addEventListener('click', togglePlay);
+  toggleBtn.addEventListener('click', togglePlay);
+
+  video.addEventListener('playing', () => {
+    trailer.classList.remove('is-loading');
+    trailer.classList.add('is-playing');
+    playIcon.className = 'fas fa-play';
+    playBtn.disabled = false;
+  });
+
+  video.addEventListener('play', () => {
+    trailer.classList.remove('is-paused');
+    toggleIcon.className = 'fas fa-pause';
+    toggleBtn.setAttribute('aria-label', 'Pozastavit video');
+  });
+
+  video.addEventListener('pause', () => {
+    trailer.classList.add('is-paused');
+    toggleIcon.className = 'fas fa-play';
+    toggleBtn.setAttribute('aria-label', 'Přehrát video');
+  });
+
+  video.addEventListener('timeupdate', () => {
+    if (video.duration > 0) seek.value = (video.currentTime / video.duration) * 100;
+  });
+
+  seek.addEventListener('input', () => {
+    if (isFinite(video.duration)) video.currentTime = (seek.value / 100) * video.duration;
+  });
+
+  const syncVol = () => {
+  const v = video.muted ? 0 : video.volume;
+  vol.value = v;
+  muteIcon.className = v === 0
+    ? 'fas fa-volume-xmark'
+    : v < 0.5 ? 'fas fa-volume-low' : 'fas fa-volume-high';
+  muteBtn.setAttribute('aria-label', v === 0 ? 'Zapnout zvuk' : 'Ztlumit zvuk');
+};
+
+muteBtn.addEventListener('click', () => {
+  if (video.muted || video.volume === 0) {
+    video.muted = false;
+    if (video.volume === 0) video.volume = lastVol;
+  } else {
+    video.muted = true;
   }
+  syncVol();
+});
+
+vol.addEventListener('input', () => {
+  const v = parseFloat(vol.value);
+  video.volume = v;
+  video.muted = v === 0;
+  if (v > 0) lastVol = v;
+  syncVol();
+});
+
+  video.addEventListener('ended', showPoster);
+  video.addEventListener('error', () => {
+    if (!video.getAttribute('src')) return;
+    video.removeAttribute('src');
+    video.load();
+    showPoster();
+  });
+
+  zoomBtn.addEventListener('click', () => zoom(!trailer.classList.contains('is-expanded')));
+  backdrop.addEventListener('click', () => zoom(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom(false); });
+  addEventListener('resize', () => {
+    if (innerWidth === lastW && innerHeight === lastH) return;
+    lastW = innerWidth;
+    lastH = innerHeight;
+    if (trailer.classList.contains('is-expanded')) zoom(false);
+  });
+}
 // ── Počet členů Discordu ──
 (function () {
   'use strict';

@@ -182,26 +182,36 @@
         <i class="fab fa-discord"></i> Připoj se na Discord</a>
         <p class="cta-sub">Přímo do centra dění</p>
       </div>
- <!-- TRAILER VIDEO -->
-  <div class="trailer">
- <h2 class="section-title trailer__title">Neměl bys odejít bez zhlédnutí traileru na Season 7: Revolution</h2>
-      <div class="trailer__frame" id="trailer">
-  <img class="trailer__poster" src="S7_logo_profil.png" alt="Náhled traileru na Season 7" loading="lazy" style="width: 205px;height: auto; margin-inline: auto;">
-  <video class="trailer__video" data-src="trailer-s7.mp4" preload="auto" playsinline></video>
-  <button class="trailer__play" type="button" aria-label="Přehrát trailer na Season 7">
-    <i class="fas fa-play"></i>
+      <!-- TRAILER S7 -->
+<div class="trailer">
+  <h2 class="section-title trailer__title">Neměl bys odejít bez zhlédnutí traileru na Season 7: Revolution</h2>
+  <div class="trailer__backdrop"></div>
+  <div class="trailer__slot">
+    <div class="trailer__frame" id="trailer">
+      <img class="trailer__poster" src="S7_logo_profil.png" alt="Náhled traileru na Season 7" loading="lazy" />
+      <video class="trailer__video" data-src="trailer-s7.mp4" preload="auto" playsinline></video>
+      <button class="trailer__play" type="button" aria-label="Přehrát trailer na Season 7">
+        <i class="fas fa-play" aria-hidden="true"></i>
+      </button>
+      <div class="trailer__controls">
+        <button class="trailer__btn" data-action="toggle" type="button" aria-label="Pozastavit video">
+          <i class="fas fa-pause" aria-hidden="true"></i>
+        </button>
+        <input class="trailer__seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posuvník videa" />
+        <div class="trailer__vol">
+  <button class="trailer__btn" data-action="mute" type="button" aria-label="Ztlumit zvuk">
+    <i class="fas fa-volume-high" aria-hidden="true"></i>
   </button>
+  <div class="trailer__vol-pop">
+    <input class="trailer__vol-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="Hlasitost" />
   </div>
- </div>
-     <div class="more-links">
-  <p class="more-links__label">Chceš se o nás dozvědět víc?</p>
-  <div class="more-links__buttons">
-    <a href="https://www.tiktok.com/@splashsmp_" class="btn-ghost" target="_blank" rel="noopener noreferrer">
-      <i class="fab fa-tiktok"></i> TikTok videa
-    </a>
-    <a href="historie.html" class="btn-ghost">
-      <i class="fas fa-trophy"></i> Historie serveru
-    </a>
+</div>
+        </button>
+        <button class="trailer__btn trailer__zoom" data-action="zoom" type="button" aria-label="Zvětšit video">
+          <i class="fas fa-expand" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
   </div>
 </div>
   </section>

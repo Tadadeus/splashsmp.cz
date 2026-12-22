@@ -1058,35 +1058,62 @@ ul { list-style: none; }
   text-wrap: balance;
 }
 
+.trailer__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--c-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.trailer__backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.trailer__slot {
+  width: min(100%, 340px, calc(78svh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
 .trailer__frame {
   position: relative;
-  max-width: 340px;
-  margin-inline: auto;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #000;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
-  line-height: 0;
+  transition:
+    top 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    left 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .trailer__video {
   display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  height: 100%;
   object-fit: contain;
+  cursor: pointer;
 }
 
 .trailer__poster {
   position: absolute;
   inset: 0;
   z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: min(205px, 60%);
+  height: auto;
+  margin: auto; /* pokud chceš logo nahoře, změň na margin-inline: auto */
   pointer-events: none;
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
+
 .trailer__play {
   position: absolute;
   inset: 0;
@@ -1097,15 +1124,16 @@ ul { list-style: none; }
   background: rgba(0, 0, 0, 0.25);
   border: 0;
   cursor: pointer;
+  touch-action: manipulation;
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .trailer__play i {
-  width: 76px;
-  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 76px;
+  height: 76px;
   padding-left: 5px;
   font-size: 1.6rem;
   color: #fff;
@@ -1115,21 +1143,133 @@ ul { list-style: none; }
   transition: transform var(--tr), background var(--tr);
 }
 
-.trailer__play:hover i {
-  transform: scale(1.08);
-  background: var(--c-accent-h);
-}
-
+.trailer__play:hover i { transform: scale(1.08); background: var(--c-accent-h); }
 .trailer__play:focus-visible i { outline: 3px solid #fff; outline-offset: 4px; }
 
 .trailer__frame.is-playing .trailer__poster,
 .trailer__frame.is-playing .trailer__play {
   opacity: 0;
   visibility: hidden;
-  }
-  .trailer__frame.is-loading .trailer__play i {
-  padding-left: 0;
 }
-@media (max-width: 640px) {
+
+.trailer__frame.is-loading .trailer__play i { padding-left: 0; }
+
+/* Spodní ovládací lišta */
+.trailer__controls {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 8px 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.trailer__frame.is-playing:hover .trailer__controls,
+.trailer__frame.is-playing.is-paused .trailer__controls,
+.trailer__frame.is-playing:has(:focus-visible) .trailer__controls {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.trailer__btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--tr);
+}
+
+.trailer__btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+.trailer__btn:focus-visible,
+.trailer__seek:focus-visible,
+.trailer__vol-range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.trailer__seek {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--c-accent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.trailer__vol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.trailer__vol-pop {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 96px;
+  background: rgba(0, 0, 0, 0.78);
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.trailer__vol:hover .trailer__vol-pop,
+.trailer__vol:active .trailer__vol-pop,
+.trailer__vol:has(:focus-visible) .trailer__vol-pop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.trailer__vol-range {
+  flex-shrink: 0;
+  width: 76px;
+  height: 24px;
+  margin: 0;
+  transform: rotate(-90deg);
+  background: transparent;
+  accent-color: var(--c-accent);
+  cursor: pointer;
+}
+ /gh (max-width: 640px) {
   .trailer__play i { width: 58px; height: 58px; font-size: 1.2rem; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .trailer__frame.is-playing .trailer__controls {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .trailer__zoom { display: none; }
+
+.trailer__vol-pop { display: none; }
+}
+@media (max-width: 760px) {
+  .trailer__zoom { display: none; }
 }
