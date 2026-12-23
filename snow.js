@@ -16,7 +16,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const CW = 3; // šířka jednoho dílku závěje
-  const MAX_EXTRA = matchMedia('(pointer: coarse)').matches ? 120 : 260;
+  const MAX_EXTRA = matchMedia('(pointer: coarse)').matches ? 260 : 600;
   const arrow = hero.querySelector('.hero__scroll');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -43,11 +43,11 @@
     Math.round(CFG.flakes * Math.min(2, Math.max(0.3, w * h / 1850000)));
 
   function addExtra(p, force) {
+    if (!force && extras.length >= MAX_EXTRA * 0.7) return;
     if (extras.length >= MAX_EXTRA) {
-      if (!force) return;
-      // Plný limit = vyhodí nejstarší prachovou částici, myš vždy hází sníh.
-      const idx = extras.findIndex(q => !q.clump);
-      extras.splice(idx < 0 ? 0 : idx, 1);
+      const old = extras.find(q => !q.fade && !q.clump) || extras.find(q => !q.fade);
+      if (old) old.fade = true;
+      if (extras.length >= MAX_EXTRA + 80) return;
     }
     extras.push(p);
   }
@@ -58,22 +58,29 @@
   const makeClump = (x, y, vx, vy, r, splits = 1, noLand = 0.4) => ({
     x, y, vx, vy, r, clump: true, extra: true, noLand, splits,
     v: 130 + r * 20, a: rnd(0.85, 0.98), rot: rnd(0, 6.28), vrot: rnd(-4, 4),
-    splitIn: rnd(0.24, 0.48),
+    splitIn: rnd(0.35, 0.75),
     blobs: Array.from({ length: r > 4 ? 4 : 3 }, (_, k) =>
       k ? [rnd(-r * 0.55, r * 0.55), rnd(-r * 0.4, r * 0.4), r * rnd(0.45, 0.72)] : [0, 0, r * 0.75]
     ),
   });
 
   function breakClump(c) {
-    const parts = c.splits > 0 ? 2 : Math.round(rnd(3, 5));
+    if (extras.length + spawn.length >= MAX_EXTRA * 0.85) return false;
+    const parts = c.splits > 0 ? 2 : Math.round(rnd(2, 3));
     for (let n = 0; n < parts; n++) {
-      if (c.splits > 0 && c.r > 3.6)
+      if (c.splits > 0 && c.r > 3.6) {
         spawn.push(makeClump(c.x + rnd(-2, 2), c.y + rnd(-2, 2),
           c.vx + rnd(-30, 30), c.vy * 0.8 + rnd(-16, 10), c.r * rnd(0.55, 0.7), c.splits - 1, 0.15));
-      else
-        spawn.push(makeDust(c.x + rnd(-c.r, c.r), c.y + rnd(-c.r * 0.6, c.r * 0.6),
-          c.vx * 0.5 + rnd(-35, 35), c.vy * 0.65 + rnd(-18, 12)));
+      } else {
+        const d = makeDust(c.x + rnd(-c.r, c.r), c.y + rnd(-c.r * 0.6, c.r * 0.6),
+          c.vx * 0.5 + rnd(-35, 35), c.vy * 0.65 + rnd(-18, 12));
+        d.r = rnd(1.2, 2.2);
+        d.ai = Math.max(1, d.ai);
+        d.a = ALPHAS[d.ai];
+        spawn.push(d);
+      }
     }
+    return true;
   }
 
   function resize(base) {
@@ -352,6 +359,10 @@
   function step(f, dt, now, resized) {
     const oldY = f.y;
     if (f.noLand > 0) f.noLand -= dt;
+    if (f.fade) {
+      f.fadeA = (f.fadeA ?? 1) - 2.5 * dt;
+      if (f.fadeA <= 0) return false;
+    }
     f.vx *= Math.exp(-(f.clump ? 1.5 : 2.2) * dt);
     f.vy += (f.v - f.vy) * Math.min(1, (f.clump ? 2.2 : 3.5) * dt);
     f.x += (f.vx + (f.clump ? 0 : Math.sin(now / 1100 + f.phase) * 11)) * dt;
@@ -364,10 +375,13 @@
       else if (f.x > W + 5) f.x = -5;
     }
     if (f.clump) {
-      if (Math.random() < 5 * dt)
+      if (!f.fade && extras.length < MAX_EXTRA * 0.7 && Math.random() < 3 * dt)
         spawn.push(makeDust(f.x + rnd(-f.r, f.r), f.y, f.vx * 0.4 + rnd(-20, 20), f.vy * 0.4, true));
       f.splitIn -= dt;
-      if (f.splitIn <= 0 && f.y < H - 20) { breakClump(f); return false; }
+      if (f.splitIn <= 0 && !f.fade && f.y < H - 20) {
+        if (breakClump(f)) return false;
+        f.splitIn = 99; // není místo na štěpení → doletí vcelku až dolů
+      }
     }
     if (!resized && f.vy > 0 && !(f.noLand > 0) && land(f, oldY)) {
       if (f.clump) {
@@ -395,9 +409,23 @@
     ctx.fillStyle = '#fff';
     buckets[0].length = buckets[1].length = buckets[2].length = 0;
 
+   const fadeOf = f => Math.max(0, Math.min(1, (H - f.y) / 70)) * (f.fadeA ?? 1);
+    const drawClump = f => {
+      ctx.globalAlpha = f.a * fadeOf(f);
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.beginPath();
+      for (const [ox, oy, sr] of f.blobs) {
+        ctx.moveTo(ox + sr, oy);
+        ctx.arc(ox, oy, sr, 0, 6.283);
+      }
+      ctx.fill();
+      ctx.restore();
+    };
     const queueDot = f => {
-      if (f.y > H - 70) {
-        ctx.globalAlpha = f.a * Math.max(0, Math.min(1, (H - f.y) / 70));
+      if (f.y > H - 70 || f.fade) {
+        ctx.globalAlpha = f.a * fadeOf(f);
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, 6.283);
         ctx.fill();
@@ -411,20 +439,19 @@
     for (let k = extras.length - 1; k >= 0; k--) {
       const f = extras[k];
       if (!step(f, dt, now, resized)) { extras.splice(k, 1); continue; }
-      if (f.clump) {
-        ctx.globalAlpha = f.a * Math.max(0, Math.min(1, (H - f.y) / 70));
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.rot);
-        ctx.beginPath();
-        for (const [ox, oy, sr] of f.blobs) {
-          ctx.moveTo(ox + sr, oy);
-          ctx.arc(ox, oy, sr, 0, 6.283);
-        }
-        ctx.fill();
-        ctx.restore();
-      } else queueDot(f);
+      if (f.clump) drawClump(f);
+      else queueDot(f);
     }
+
+    for (const p of spawn) {
+      const before = extras.length;
+      addExtra(p, !p.trail);
+      if (extras.length > before) {
+        if (p.clump) drawClump(p);
+        else queueDot(p);
+      }
+    }
+    spawn.length = 0;
 
     // Dávkové vykreslení vloček = jen 3 fill() místo stovek (plynulé i na mobilu).
     for (let i = 0; i < 3; i++) {
@@ -438,9 +465,6 @@
       }
       ctx.fill();
     }
-
-    for (const p of spawn) addExtra(p, !p.trail);
-    spawn.length = 0;
 
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#eef3ff';
