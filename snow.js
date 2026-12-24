@@ -143,6 +143,8 @@ function splashSnow(hero, targets) {
     Math.abs(s.top[i] - s.top[j]) <= 6;
 
   const surfaces = [...hero.querySelectorAll(CFG.targets)].map(el => ({ el, key: '' }));
+  // prvky vytvořené později (sdílecí přání) se dají přidat takto
+  hero.snowAdd = el => surfaces.push({ el, key: '' });
 
   function measure(s, base, resized) {
     // při otevírání obálky z ní sníh hned zmizí, aby neprosvítal přes papír

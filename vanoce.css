@@ -68,3 +68,21 @@ html.xm-paused body > section *, html.xm-paused body > section::before { animati
 
 /* posuvník si drží místo, takže se stránka po otevření neposune */
 html { scrollbar-gutter: stable; }
+
+/* vlastní přání */
+.xp { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px;
+  overflow-y: auto; padding: 68px 16px 20px; animation: xp-in .4s ease; }
+@keyframes xp-in { from { opacity: 0; transform: translateY(30px); } }
+.xm.is-share .xm-letter { opacity: 0; visibility: hidden; transition: none; }
+.xp[hidden] { display: none; }
+.xp > * { flex-shrink: 0; }
+.xp canvas { height: min(60vh, 640px); box-shadow: 0 24px 60px rgba(0,0,0,.6); aspect-ratio: 9 / 16; max-width: 100%; border-radius: 12px; }
+.xp label { display: flex; flex-direction: column; gap: 4px; width: min(320px, 100%); font: 600 .95rem 'Rubik', sans-serif; }
+.xp input { font: 1rem 'Rubik', sans-serif; padding: 10px 12px; color: #fff; background: #262628; border: 1px solid #555; border-radius: 8px; }
+.xp-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.xp-btn { font: 600 1rem 'Rubik', sans-serif; padding: 11px 20px; color: #fff; background: #005eff; border: 0; border-radius: 8px; cursor: pointer; }
+.xp-btn:hover { background: #1a6fff; }
+.xp-btn:disabled { opacity: .5; }
+.xp-ghost { background: #333; }
+.xp-open { display: block; margin: 18px auto 4px; }
+.xm .xm-close { z-index: 7; }

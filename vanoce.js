@@ -74,8 +74,8 @@
       '<p>které nezapoměňte trávit na serveru a s rodinou (hlavně na serveru).</p>' +
       '<p>Děkujeme všem, kteří kdy u nás hráli ať už na AdasSMP nebo se připojili teď, na SplashSMP season 7. Velké díky patří také adminům, moderátorům a našim podporovatelům, kteří přiložili ruku k dílu a pomohli Splash dostat tam, kde je teď.</p>' +
       '<p>Vidíme se na SplashSMP starý mazáci</p>' +
-  
-      '<p class="xm-sign">- SplashSMP</p>' +
+
+       '<p class="xm-sign">- SplashSMP</p>' +
     '</article>';
 
   document.body.append(btn, box);
