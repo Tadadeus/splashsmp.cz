@@ -1,7 +1,7 @@
-/* Zimní sníh pro SplashSMP: padá jen v úvodní (hero) sekci. */
-(() => {
+/* Zimní sníh pro SplashSMP: padá v úvodní (hero) sekci a ve vánočním přání. */
+function splashSnow(hero, targets) {
   const CFG = {
-    targets: '.hero__logo-img, .hero__desc p:first-child', // kde se sníh drží
+    targets, // kde se sníh drží
     flakes: 190,      // počet vloček na 1920×960 okně
     maxPile: 13,      // max výška závěje v px
     startPile: [4, 12],      // výška sněhu po otevření na PC [min, max] v px
@@ -10,7 +10,6 @@
     below: 40,        // o kolik px pod šipkou sníh končí
     months: [11, 0],  // prosinec a leden; [] = celý rok
   };
-  const hero = document.querySelector('.hero');
   if (!hero) return;
   if (CFG.months.length && !CFG.months.includes(new Date().getMonth())) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -146,6 +145,9 @@
   const surfaces = [...hero.querySelectorAll(CFG.targets)].map(el => ({ el, key: '' }));
 
   function measure(s, base, resized) {
+    // při otevírání obálky z ní sníh hned zmizí, aby neprosvítal přes papír
+    const opening = s.el.classList.contains('xm-back') && hero.classList.contains('is-opening');
+    if (opening || getComputedStyle(s.el).visibility === 'hidden') { s.pile = []; s.top = []; s.runs = []; s.key = ''; return; }
     const r = s.el.getBoundingClientRect();
     const w = Math.round(r.width), h = Math.round(r.height);
     const imgReady = s.el.tagName !== 'IMG' || (s.el.complete && s.el.naturalWidth > 0);
@@ -163,9 +165,11 @@
       for (let i = 0; i < cols; i++) {
         if (s.top[i] === null) { start = i + 1; continue; }
         if (joined(s, i, i + 1)) continue;
-       if (i - start >= 1) {
+        if (i - start >= 1) {
           s.runs.push([start, i]);
-          const [minP, maxP] = W <= 760 ? CFG.startPileMobile : CFG.startPile;
+          // list s přáním začíná bez sněhu
+          const [minP, maxP] = s.el.classList.contains('xm-letter') ? [0, 0]
+            : W <= 760 ? CFG.startPileMobile : CFG.startPile;
           const mid = minP + (maxP - minP) * rnd(0.35, 0.65);
           const amp = Math.min(mid - minP, maxP - mid) * rnd(0.75, 1);
           const p1 = rnd(0, 6.28), p2 = rnd(0, 6.28);
@@ -252,7 +256,9 @@
   }
 
   let last = performance.now(), inView = true;
-  const visible = () => inView && !document.hidden;
+  const visible = () => inView && !document.hidden &&
+    (hero.classList.contains('xm') ? hero.classList.contains('is-on')
+      : !document.documentElement.classList.contains('xm-paused'));
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(hero);
   document.addEventListener('visibilitychange', () => { last = performance.now(); });
 
@@ -261,7 +267,7 @@
   addEventListener('pointerdown', resetMouse, { passive: true });
   addEventListener('pointercancel', resetMouse, { passive: true });
   document.addEventListener('pointerleave', resetMouse);
- addEventListener('pointermove', e => {
+  addEventListener('pointermove', e => {
     if (!visible() || !W || !H) return;
     const t = performance.now();
     const b = canvas.getBoundingClientRect();
@@ -409,7 +415,7 @@
     ctx.fillStyle = '#fff';
     buckets[0].length = buckets[1].length = buckets[2].length = 0;
 
-   const fadeOf = f => Math.max(0, Math.min(1, (H - f.y) / 70)) * (f.fadeA ?? 1);
+    const fadeOf = f => Math.max(0, Math.min(1, (H - f.y) / 70)) * (f.fadeA ?? 1);
     const drawClump = f => {
       ctx.globalAlpha = f.a * fadeOf(f);
       ctx.save();
@@ -471,4 +477,6 @@
     surfaces.forEach(drawPile);
   }
   requestAnimationFrame(frame);
-})();
+}
+
+splashSnow(document.querySelector('.hero'), '.hero__logo-img, .hero__desc p:first-child');

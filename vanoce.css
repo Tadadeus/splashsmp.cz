@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap');
+
+.xm-fab, .xm-close { color: #fff; cursor: pointer; background: rgba(38,38,40,.95);
+  border: 2px solid #005eff; border-radius: 8px; box-shadow: 0 0 24px rgba(0,94,255,.45);
+  font-family: 'Rubik', sans-serif; touch-action: manipulation; }
+.xm-fab:hover, .xm-close:hover { background: #005eff; }
+.xm-fab { position: fixed; z-index: 850; display: flex; align-items: center; gap: 14px; padding: 16px 24px; font-size: 1.2rem; font-weight: 600; line-height: 1;
+  right: 22px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+.xm-mini { width: 48px; height: 32px; }
+
+.xm { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 16px; color: #fff;
+  background: rgba(10,10,14,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; pointer-events: none; }
+.xm.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition-duration: .5s; }
+/* nic pod rozmazáním se nehýbe, aby se nemuselo počítat znovu */
+html.xm-paused body > section *, html.xm-paused body > section::before { animation-play-state: paused !important; }
+.xm-close { position: absolute; z-index: 5; width: 48px; height: 48px; font-size: 1.2rem;
+  top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; }
+
+.xm-stage, .xm-letter { grid-area: 1 / 1; }
+.xm-stage { text-align: center; transition: opacity .35s, visibility .35s; }
+.xm-env { position: relative; display: block; width: min(400px, 86vw, 90vh); aspect-ratio: 32 / 22; border: 0; background: none; cursor: pointer; }
+.xm-env > * { position: absolute; }
+.xm-back { inset: 0; background: #161a30; border: 4px solid #0b1020; }
+.xm-paper { left: 8%; right: 8%; top: 8%; bottom: 8%; border-top: 8px solid #005eff; background: #eef4ff;
+  transition: transform .8s .55s cubic-bezier(.22,1,.36,1); will-change: transform; }
+.xm-front { left: 0; top: 0; width: 100%; height: 100%; }
+.xm-flap { left: 0; top: 0; width: 100%; height: 59.1%; z-index: 2; transform-origin: top; will-change: transform;
+  transition: transform .65s cubic-bezier(.65,0,.35,1), z-index 0s .32s; }
+.xm-seal { left: 39%; top: 38%; width: 22%; z-index: 3; transition: opacity .3s, transform .3s; }
+.xm-env:hover .xm-seal { transform: scale(1.12); }
+.xm-hint { margin-top: 24px; font: 600 1.15rem 'Rubik', sans-serif; }
+.is-opening .xm-flap { transform: scaleY(-1); z-index: 0; }
+.is-opening .xm-seal { opacity: 0; transform: scale(1.8); }
+.is-opening .xm-paper { transform: translateY(-56%); }
+.is-opening .xm-hint { visibility: hidden; }
+
+.xm-letter { position: relative; z-index: 2; width: min(600px, 100%); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px);
+  overflow-y: auto; overscroll-behavior: contain;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(0.98rem, 1.55vw, 1.15rem); color: var(--c-text-muted); line-height: 1.65;
+  background: var(--c-bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-left: 3px solid var(--c-accent);
+  border-radius: var(--radius-sm); padding: 15px 20px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; transform: translateY(40px) scale(.94);
+  transition: opacity .5s, transform .6s cubic-bezier(.22,1,.36,1), visibility .5s; }
+.xm-letter h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; line-height: 1.15; text-align: center; margin: 12px 0 22px;
+  background: linear-gradient(120deg, #fff 30%, var(--c-accent-h) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.xm-letter p { margin-bottom: 14px; }
+.xm-tree { display: block; width: 54px; height: 66px; margin: 0 auto; }
+.xm-letter .xm-sign { font-weight: 700; color: #fff; text-align: right; margin: 20px 0 0; }
+.is-read .xm-stage { opacity: 0; visibility: hidden; }
+.is-read .xm-letter { opacity: 1; visibility: visible; transform: none; }
+
+@media (max-width: 640px) {
+  .xm-fab { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 12px 16px; gap: 10px; font-size: 1rem; }
+  .xm-mini { width: 36px; height: 24px; }
+  .xm { padding: 10px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+}
+
+/* hover na tlačítku */
+.xm-fab { transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease; }
+.xm-mini { transition: transform .25s ease; }
+@media (hover: hover) {
+  .xm-fab:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 32px rgba(0,94,255,.75); }
+  .xm-fab:hover .xm-mini { transform: rotate(-10deg) scale(1.12); }
+}
+.xm-fab:active { transform: scale(.97); }
+
+/* posuvník si drží místo, takže se stránka po otevření neposune */
+html { scrollbar-gutter: stable; }
