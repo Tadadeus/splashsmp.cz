@@ -86,3 +86,13 @@ html { scrollbar-gutter: stable; }
 .xp-ghost { background: #333; }
 .xp-open { display: block; margin: 18px auto 4px; }
 .xm .xm-close { z-index: 7; }
+
+/* vrstvy obálky: otevřená klopa < papír < přední kapsa < zavřená klopa < pečeť */
+.xm-env { isolation: isolate; outline: none; }
+.xm-env:focus-visible .xm-seal { transform: scale(1.12); }
+.xm-paper { z-index: 2; }
+.xm-front { z-index: 3; }
+.xm-flap { z-index: 4; }
+.xm-seal { z-index: 5; }
+.is-opening .xm-flap { z-index: 1; }
+.is-opening .xm-env:focus-visible .xm-seal { transform: scale(1.8); }
